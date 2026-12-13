@@ -1,0 +1,17 @@
+Term,Weight
+Bias (w0),-0.331720
+Age,0.014786
+Sex,-0.038603
+BMI,0.001163
+MigratoryPain,0.045808
+LowerAbdominalPainRight,0.211606
+ReboundTenderness,0.067516
+CoughingPain,0.193692
+PsoasSign,-0.026704
+Nausea,-0.029916
+AppetiteLoss,-0.000851
+BodyTemp,-0.005037
+WBCCount,0.003146
+NeutrophilPerc,0.007450
+CRPEntry,0.000479
+Peritonitis,0.306423

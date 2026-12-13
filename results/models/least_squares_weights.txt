@@ -1,0 +1,20 @@
+=== CÔNG THỨC TUYẾN TÍNH APPSCORE (LEAST SQUARES) ===
+AppScore = -0.331720
+         +0.014786 * Age
+         -0.038603 * Sex
+         +0.001163 * BMI
+         +0.045808 * MigratoryPain
+         +0.211606 * LowerAbdominalPainRight
+         +0.067516 * ReboundTenderness
+         +0.193692 * CoughingPain
+         -0.026704 * PsoasSign
+         -0.029916 * Nausea
+         -0.000851 * AppetiteLoss
+         -0.005037 * BodyTemp
+         +0.003146 * WBCCount
+         +0.007450 * NeutrophilPerc
+         +0.000479 * CRPEntry
+         +0.306423 * Peritonitis
+
+Ngưỡng mặc định Theta = 0.50 -> Test Acc = 73.68% (Error = 26.32%, AUC = 0.8061)
+Ngưỡng tối ưu trên Train Theta* = 0.40 -> Test Acc = 64.91% (Error = 35.09%, AUC = 0.8061)

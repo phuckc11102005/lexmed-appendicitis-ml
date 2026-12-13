@@ -1,0 +1,5 @@
+=== TÓM TẮT MẠNG NEURAL RPROP MLP ===
+Kiến trúc: 15 (input) -> 2 (hidden, Sigmoid) -> 1 (output, Sigmoid)
+Thuật toán: iRProp- (eta+=1.2, eta-=0.5, L2=2e-3, epochs=150)
+10-fold CV Error (H*=2): 24.18% ± 7.43%
+Test (114 ca sạch): Acc = 70.18% | Error = 29.82% | Sens = 77.42% | Spec = 61.54% | AUC = 0.8065

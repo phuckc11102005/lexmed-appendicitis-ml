@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Báo cáo Đồ án Nhập môn Trí tuệ Nhân tạo — Chẩn đoán Viêm ruột thừa</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 18mm 16mm 18mm 20mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", "Cambria", Georgia, serif;
+    font-size: 11.5pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    font-size: 18pt;
+    text-align: center;
+    color: #12355b;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  h2 {
+    font-size: 14.5pt;
+    color: #12355b;
+    border-bottom: 1.5px solid #12355b;
+    padding-bottom: 4px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h2.chapter-break {
+    page-break-before: always;
+    margin-top: 0;
+  }
+  h3 {
+    font-size: 12.5pt;
+    color: #1f4e79;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11.5pt;
+    color: #2b547e;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 6px 0 8px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 5px 0 10px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 14px 0;
+  }
+  a {
+    color: #1f4e79;
+    text-decoration: none;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.5pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+  }
+  .math-block {
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 11.5pt;
+    text-align: center;
+    margin: 10px 0;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-left: 3px solid #1f4e79;
+    break-inside: avoid;
+  }
+  .m-text { font-style: normal; }
+  .m-frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 2px;
+    font-size: 0.92em;
+  }
+  .m-num { border-bottom: 1px solid #1a1a1a; padding: 0 3px; line-height: 1.15; }
+  .m-den { padding: 0 3px; line-height: 1.15; }
+  .m-sqrt { white-space: nowrap; }
+  .m-rad { border-top: 1px solid #1a1a1a; padding: 0 2px; }
+  .math-matrix {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+  }
+  .m-paren { font-size: 2.1em; font-style: normal; line-height: 0.9; font-weight: 300; }
+  .m-grid { border-collapse: collapse; margin: 0 3px; }
+  .m-grid td { padding: 1px 6px; text-align: center; border: none; }
+  .table-wrap {
+    margin: 10px 0 12px 0;
+    break-inside: avoid;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.2pt;
+    line-height: 1.3;
+  }
+  .compact-table {
+    font-size: 7.4pt;
+    line-height: 1.25;
+  }
+  .data-table th {
+    background: #1f4e79;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 5px 4px;
+    border: 1px solid #1f4e79;
+  }
+  .data-table td {
+    padding: 4px 4px;
+    border: 1px solid #cbd5e1;
+  }
+  .data-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  .report-fig {
+    margin: 12px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .report-fig img {
+    max-width: 98%;
+    max-height: 118mm;
+    width: auto;
+    height: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 3px;
+    background: #ffffff;
+  }
+  .report-fig figcaption {
+    margin-top: 5px;
+    font-size: 9.8pt;
+    font-style: italic;
+    color: #334155;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<h1 id="báo-cáo-đồ-án-môn-nhập-môn-trí-tuệ-nhân-tạo">BÁO CÁO ĐỒ ÁN MÔN NHẬP MÔN TRÍ TUỆ NHÂN TẠO</h1>
+<p><strong>Đề tài:</strong> So sánh các thuật toán Học máy trong bài toán hỗ trợ chẩn đoán viêm ruột thừa cấp (theo phương pháp luận hệ chuyên gia LEXMED)<br /><strong>Tài liệu tham khảo chính:</strong> Wolfgang Ertel (2017), <em>Introduction to Artificial Intelligence</em>, 2nd Edition, Springer International Publishing.</p>
+<hr />
+<h2 id="mục-lục">Mục lục</h2>
+<ul><li><a href="#chương-1-đặt-vấn-đề-và-giới-thiệu-bài-toán">Chương 1: Đặt vấn đề và Giới thiệu bài toán</a></li><li><a href="#chương-2-cơ-sở-lý-thuyết-các-thuật-toán">Chương 2: Cơ sở lý thuyết các thuật toán</a></li><li><a href="#chương-3-phân-tích-dữ-liệu-và-quy-trình-thực-nghiệm">Chương 3: Phân tích dữ liệu và Quy trình thực nghiệm</a></li><li><a href="#chương-4-kết-quả-thực-nghiệm-và-thảo-luận">Chương 4: Kết quả thực nghiệm và Thảo luận</a></li><li><a href="#chương-5-kết-luận-và-hướng-phát-triển">Chương 5: Kết luận và Hướng phát triển</a></li><li><a href="#tài-liệu-tham-khảo">Tài liệu tham khảo</a></li></ul>
+<hr />
+<h2 id="chương-1-đặt-vấn-đề-và-giới-thiệu-bài-toán">Chương 1: Đặt vấn đề và Giới thiệu bài toán</h2>
+<h3 id="11-bối-cảnh-chẩn-đoán-viêm-ruột-thừa-cấp">1.1. Bối cảnh chẩn đoán viêm ruột thừa cấp</h3>
+<p>Viêm ruột thừa cấp (<em>Acute Appendicitis</em>) là một trong những cấp cứu ngoại khoa ổ bụng phổ biến nhất trên toàn cầu, đặc biệt ở trẻ em và thanh thiếu niên. Trong thực hành lâm sàng, việc ra quyết định phẫu thuật đối mặt với hai rủi ro đối nghịch (Ertel, 2017, Mục 7.3.1):</p>
+<ol><li><strong>Dương tính giả (False Positive — Mổ nhầm):</strong> Theo thống kê lâm sàng được dẫn trong dự án LEXMED, khoảng <strong>20% ca cắt ruột thừa</strong> không ghi nhận tổn thương viêm bệnh lý thực sự. Phẫu thuật không cần thiết gây rủi ro gây mê, biến chứng hậu phẫu và chi phí y tế.</li><li><strong>Âm tính giả (False Negative — Bỏ sót ca bệnh):</strong> Nếu chẩn đoán sai là âm tính và cho bệnh nhân về nhà hoặc trì hoãn mổ, ruột thừa có thể vỡ gây viêm phúc mạc toàn thể, nhiễm trùng huyết và đe dọa trực tiếp tính mạng.</li></ol>
+<h3 id="12-hạn-chế-của-các-thang-điểm-tuyến-tính-truyền-thống">1.2. Hạn chế của các thang điểm tuyến tính truyền thống</h3>
+<p>Để hỗ trợ bác sĩ, các thang điểm lâm sàng cổ điển (như Ohmann Score hay Alvarado Score) cộng tuyến tính điểm của từng triệu chứng riêng lẻ rồi so với một ngưỡng cố định. Tuy nhiên, cách tiếp cận tuyến tính này giả định các triệu chứng tác động độc lập, không nắm bắt được sự phụ thuộc và tương tác phi tuyến giữa chúng — chẳng hạn ý nghĩa chẩn đoán của thân nhiệt hay chỉ số bạch cầu thay đổi mạnh khi đi kèm hoặc không đi kèm dấu hiệu viêm phúc mạc (Ertel, 2017, Mục 7.3.1 &amp; 8.7).</p>
+<h3 id="13-mục-tiêu-và-phạm-vi-nghiên-cứu">1.3. Mục tiêu và phạm vi nghiên cứu</h3>
+<p>Đồ án xây dựng quy trình phân loại nhị phân (<code>0</code>: Âm tính, <code>1</code>: Viêm ruột thừa) từ <strong>15 đặc trưng lâm sàng và xét nghiệm</strong>, bám sát lộ trình lý thuyết và thực nghiệm của hệ chuyên gia LEXMED trong giáo trình Wolfgang Ertel (2017):</p>
+<ul><li>So sánh trực tiếp <strong>3 nhóm thuật toán học máy phi tuyến</strong> tiêu biểu: <strong>Cây quyết định (C4.5/J48)</strong>, <strong>k-Láng giềng gần nhất (kNN)</strong> và <strong>Mạng Neural nhiều lớp (RProp MLP)</strong>.</li><li>Đối chiếu với <strong>mô hình tuyến tính (Least Squares Method)</strong> làm mốc cơ sở (<em>baseline</em>).</li><li>Đánh giá không chỉ qua độ chính xác tổng thể (<em>Accuracy</em>) mà còn qua góc độ lâm sàng: <strong>Sensitivity</strong> (phát hiện đúng bệnh), <strong>Specificity</strong> (tránh mổ nhầm), <strong>đường cong ROC / AUC</strong>, khả năng diễn giải luật chẩn đoán, và <strong>Ma trận chi phí (Cost Matrix)</strong> tối ưu rủi ro y khoa.</li></ul>
+<hr />
+<h2 id="chương-2-cơ-sở-lý-thuyết-các-thuật-toán" class="chapter-break">Chương 2: Cơ sở lý thuyết các thuật toán</h2>
+<h3 id="21-phương-pháp-bình-phương-tối-thiểu-least-squares-method">2.1. Phương pháp Bình phương tối thiểu (Least Squares Method)</h3>
+<p>Theo Ertel (2017, Mục 9.4.1–9.4.2), với tập huấn luyện gồm <span class="math-inline">n</span> bệnh nhân <span class="math-inline">(<strong>x</strong><sub>i</sub>, b<sub>i</sub>)</span> trong đó <span class="math-inline">b<sub>i</sub> ∈ {0, 1}</span>, ta tìm vector trọng số <span class="math-inline"><strong>w</strong> = (w<sub>0</sub>, w<sub>1</sub>, …, w<sub>d</sub>)<sup>T</sup></span> (có hệ số tự do <span class="math-inline">w<sub>0</sub></span>) sao cho hàm điểm tuyến tính <span class="math-inline"><span class="m-text">AppScore</span>(<strong>x</strong>) = w<sub>0</sub> + ∑<sub>j=1</sub><sup>d</sup> w<sub>j</sub> x<sub>j</sub></span> tối thiểu hóa tổng bình phương sai số:</p>
+<div class="math-block">min<sub><strong>w</strong></sub> ‖A<strong>w</strong> - <strong>b</strong>‖<sub>2</sub><sup>2</sup></div>
+<p>với ma trận thiết kế <span class="math-inline">A = [<strong>1</strong>, X] ∈ ℝ<sup>n × (d+1)</sup></span>. Quyết định phân loại thu được bằng cách so sánh <span class="math-inline"><span class="m-text">AppScore</span>(<strong>x</strong>)</span> với ngưỡng quyết định <span class="math-inline">Θ ∈ [0, 1]</span> (mặc định <span class="math-inline">Θ = 0.5</span>): dự đoán dương tính nếu <span class="math-inline"><span class="m-text">AppScore</span>(<strong>x</strong>) ≥ Θ</span>.</p>
+<h3 id="22-cây-quyết-định-c45-j48">2.2. Cây quyết định (C4.5 / J48)</h3>
+<p>Thuật toán C4.5/J48 (Quinlan, 1993; Ertel, 2017, Mục 8.4) xây dựng cây theo chiến lược chia để trị từ trên xuống bằng cách chọn thuộc tính tối đa hóa <strong>Độ lợi thông tin (Information Gain)</strong> dựa trên <strong>Entropy Shannon</strong>:</p>
+<div class="math-block">H(D) = -p<sub>0</sub> log<sub>2</sub> p<sub>0</sub> - p<sub>1</sub> log<sub>2</sub> p<sub>1</sub></div>
+<div class="math-block">G(D, A) = H(D) - ∑<sub>v</sub> <span class="m-frac"><span class="m-num">|D<sub>v</sub>|</span><span class="m-den">|D|</span></span> H(D<sub>v</sub>)</div>
+<ul><li><strong>Rời rạc hóa thuộc tính liên tục (Mục 8.4.6):</strong> Với biến liên tục (như <code>WBCCount</code>, <code>CRPEntry</code>, <code>NeutrophilPerc</code>), thuật toán sắp xếp các giá trị và kiểm tra các ngưỡng trung điểm <span class="math-inline">t</span> để tìm phép tách <span class="math-inline">A ≤ t</span> cho độ lợi thông tin lớn nhất.</li><li><strong>Cắt tỉa cây (Pruning — Mục 8.4.7):</strong> Cây không cắt tỉa dễ đạt 100% độ chính xác trên tập huấn luyện nhưng <strong>quá khớp (overfitting)</strong> trên dữ liệu mới. Cắt tỉa theo độ phức tạp chi phí (<em>Cost-Complexity Pruning</em>, tham số <span class="math-inline">α</span>) tối thiểu hóa <span class="math-inline">R<sub>α</sub>(T) = R(T) + α |T|</span>, chọn <span class="math-inline">α</span> tối ưu qua kiểm chứng chéo (<em>Cross-Validation</em>) theo nguyên lý <em>Occam&#x27;s razor</em>.</li><li><strong>Xử lý giá trị thiếu <code>?</code> (Mục 8.4.8):</strong> Cây quyết định có khả năng giữ lại các ca bệnh bị thiếu chỉ số xét nghiệm (như thiếu <code>NeutrophilPerc</code> hoặc <code>PsoasSign</code>) bằng cách học nhánh đi tối ưu độ tinh khiết cho giá trị thiếu thay vì phải loại bỏ toàn bộ bệnh nhân.</li></ul>
+<h3 id="23-thuật-toán-k-láng-giềng-gần-nhất-knn">2.3. Thuật toán k-Láng giềng gần nhất (kNN)</h3>
+<p>kNN là phương pháp <strong>học lười (lazy learning)</strong> (Ertel, 2017, Mục 8.3): không xây dựng hàm tham số tường minh lúc huấn luyện mà lưu toàn bộ tập Train. Khi có bệnh nhân mới <span class="math-inline"><strong>x</strong></span>, mô hình tìm <span class="math-inline">k</span> ca gần nhất theo khoảng cách Euclid:</p>
+<div class="math-block">d(<strong>x</strong>, <strong>x</strong><sub>i</sub>) = <span class="m-sqrt">√<span class="m-rad">∑<sub>j=1</sub><sup>d</sup> (x<sub>j</sub> - x<sub>ij</sub>)<sup>2</sup></span></span></div>
+<p>và dự đoán theo biểu quyết đa số (hoặc tỷ lệ xác suất dương tính trong <span class="math-inline">k</span> láng giềng).</p>
+<ul><li><strong>Vai trò của chuẩn hóa:</strong> Nếu các biến liên tục có biên độ lớn (ví dụ <code>CRPEntry</code> từ <code>0</code> đến <code>365</code>) không được chuẩn hóa về <code>[0, 1]</code>, chúng sẽ chi phối hoàn toàn khoảng cách Euclid và làm mất tác dụng của các triệu chứng nhị phân <code>{0, 1}</code>.</li><li><strong>Vai trò của tham số <span class="math-inline">k</span>:</strong> <span class="math-inline">k</span> nhỏ tạo ranh giới phân loại gồ ghề, phương sai cao (dễ nhạy nhiễu); <span class="math-inline">k</span> lớn làm mượt ranh giới nhưng có thể tăng độ lệch (<em>bias</em>).</li></ul>
+<h3 id="24-mạng-neural-nhiều-lớp-mlp-thuật-toán-rprop">2.4. Mạng Neural nhiều lớp (MLP) &amp; Thuật toán RProp</h3>
+<p>Mạng Perceptron đơn lớp chỉ tách được dữ liệu khả phân tuyến tính. Bằng cách bổ sung lớp ẩn dùng hàm kích hoạt phi tuyến <strong>Sigmoid</strong> <span class="math-inline">σ(z) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">1 + e<sup>-z</sup></span></span></span>, mạng MLP 3 lớp (<code>15 → H → 1</code>) có khả năng xấp xỉ các ranh giới quyết định phi tuyến phức tạp (Ertel, 2017, Mục 9.5).</p>
+<p>Thay vì dùng Gradient Descent chuẩn dễ bị chững ở vùng bão hòa Sigmoid, đồ án cài đặt thuật toán <strong>Resilient Backpropagation (iRProp-)</strong> (Riedmiller &amp; Braun, 1993; Igel &amp; Hüsken, 2000; Ertel, 2017, Mục 9.5.3). RProp chỉ sử dụng <strong>dấu</strong> của đạo hàm riêng <span class="math-inline"><span class="m-frac"><span class="m-num">∂ E</span><span class="m-den">∂ w<sub>ij</sub></span></span></span> để điều chỉnh độ lớn bước cập nhật <span class="math-inline">Δ<sub>ij</sub><sup>(t)</sup></span> riêng cho từng trọng số:</p>
+<ul><li>Nếu <span class="math-inline"><span class="m-frac"><span class="m-num">∂ E</span><span class="m-den">∂ w<sub>ij</sub></span></span><sup>(t-1)</sup> · <span class="m-frac"><span class="m-num">∂ E</span><span class="m-den">∂ w<sub>ij</sub></span></span><sup>(t)</sup> > 0</span>: tăng bước nhảy <span class="math-inline">Δ<sub>ij</sub><sup>(t)</sup> = min(η<sup>+</sup> Δ<sub>ij</sub><sup>(t-1)</sup>, Δ<sub>max</sub>)</span> với <span class="math-inline">η<sup>+</sup> = 1.2</span>, cập nhật <span class="math-inline">w<sub>ij</sub> ← w<sub>ij</sub> - <span class="m-text">sign</span>(g<sub>ij</sub><sup>(t)</sup>)Δ<sub>ij</sub><sup>(t)</sup></span>.</li><li>Nếu tích đổi dấu (<span class="math-inline">< 0</span>): giảm bước nhảy <span class="math-inline">Δ<sub>ij</sub><sup>(t)</sup> = max(η<sup>-</sup> Δ<sub>ij</sub><sup>(t-1)</sup>, Δ<sub>min</sub>)</span> với <span class="math-inline">η<sup>-</sup> = 0.5</span> và đặt <span class="math-inline">g<sub>ij</sub><sup>(t)</sup> = 0</span> để tránh thu nhỏ bước hai lần liên tiếp.</li></ul>
+<h3 id="25-kiểm-chứng-chéo-và-các-độ-đo-đánh-giá-y-khoa">2.5. Kiểm chứng chéo và các độ đo đánh giá y khoa</h3>
+<ul><li><strong>Kiểm chứng chéo (<span class="math-inline">k</span>-fold CV &amp; Leave-One-Out CV):</strong> Đánh giá khả năng tổng quát hóa và cân bằng <strong>Bias–Variance Tradeoff</strong> (Ertel, 2017, Mục 8.5) khi chọn siêu tham số (<span class="math-inline">α, k, H</span>) mà không làm rò rỉ dữ liệu tập Test.</li><li><strong>Các chỉ số từ Ma trận nhầm lẫn (<span class="math-inline">TP, TN, FP, FN</span>):</strong></li><li><span class="math-inline"><span class="m-text">Accuracy</span> = <span class="m-frac"><span class="m-num">TP + TN</span><span class="m-den">N</span></span></span>, <span class="math-inline"><span class="m-text">Error Rate</span> = 1 - <span class="m-text">Accuracy</span></span>.</li><li><strong>Độ nhạy (Sensitivity / Recall):</strong> <span class="math-inline"><span class="m-text">Sens</span> = <span class="m-frac"><span class="m-num">TP</span><span class="m-den">TP + FN</span></span></span> — tỷ lệ phát hiện đúng ca viêm ruột thừa.</li><li><strong>Độ đặc hiệu (Specificity):</strong> <span class="math-inline"><span class="m-text">Spec</span> = <span class="m-frac"><span class="m-num">TN</span><span class="m-den">TN + FP</span></span></span> — tỷ lệ loại trừ đúng ca âm tính (tránh mổ nhầm).</li><li><strong>Đường cong ROC &amp; AUC (Mục 7.3.6):</strong> Biểu diễn mối quan hệ giữa <span class="math-inline">TPR = <span class="m-text">Sensitivity</span></span> và <span class="math-inline">FPR = 1 - <span class="m-text">Specificity</span></span> khi quét toàn bộ ngưỡng quyết định. Diện tích dưới đường cong <span class="math-inline"><span class="m-text">AUC</span> ∈ [0.5, 1.0]</span> đo chất lượng xếp hạng xác suất độc lập với ngưỡng.</li></ul>
+<hr />
+<h2 id="chương-3-phân-tích-dữ-liệu-và-quy-trình-thực-nghiệm" class="chapter-break">Chương 3: Phân tích dữ liệu và Quy trình thực nghiệm</h2>
+<h3 id="31-mô-tả-bộ-dữ-liệu-thực-nghiệm">3.1. Mô tả bộ dữ liệu thực nghiệm</h3>
+<p>Do thư mục lưu trữ file bài tập cũ (<code>uebungen/app.data</code>) trên trang cá nhân đã chuyển đổi của giáo sư Wolfgang Ertel không còn truy cập được, đồ án sử dụng bộ dữ liệu lâm sàng thực tế công khai có cấu trúc tương đồng trực tiếp với LEXMED: <strong>Regensburg Pediatric Appendicitis Dataset</strong> (Bệnh viện Nhi St. Hedwig, Regensburg, Đức — nguồn công bố chính thức của tác giả trên UCI/GitHub).</p>
+<ul><li><strong>Quy mô:</strong> <strong>430 ca bệnh thực tế</strong> (tương đương mẫu 473 ca phân tích tương quan ở Bảng 8.3 sách Ertel).</li><li><strong>Nhãn đích (<code>Appendicitis</code> / <code>DiagnosisByCriteria</code>):</strong> <code>246</code> ca Viêm ruột thừa (<strong>57.21%</strong>) và <code>184</code> ca Âm tính (<strong>42.79%</strong>), không có giá trị thiếu.</li><li><strong>15 đặc trưng lâm sàng &amp; xét nghiệm đầu vào</strong> (loại bỏ hoàn toàn các biến tổng hợp như <code>AlvaradoScore</code>, <code>PediatricAppendicitisScore</code>, <code>AppendicitisComplications</code> để chống rò rỉ dữ liệu): <code>Age</code>, <code>Sex</code>, <code>BMI</code>, <code>MigratoryPain</code>, <code>LowerAbdominalPainRight</code>, <code>ReboundTenderness</code>, <code>CoughingPain</code>, <code>PsoasSign</code>, <code>Nausea</code>, <code>AppetiteLoss</code>, <code>BodyTemp</code>, <code>WBCCount</code>, <code>NeutrophilPerc</code>, <code>CRPEntry</code>, <code>Peritonitis</code>.</li><li><strong>Phân chia Train / Test:</strong> Chia phân tầng (<em>Stratified</em>) tỷ lệ <strong>2/3 Train (286 ca) – 1/3 Test (144 ca)</strong> giống thiết lập của Ertel (tr. 211), cố định hạt giống <code>RANDOM_STATE = 42</code>.</li></ul>
+<h4 id="bảng-31-thống-kê-mô-tả-và-tỷ-lệ-giá-trị-thiếu-của-15-đặc-trưng-và-nhãn-lớp-n-430">Bảng 3.1: Thống kê mô tả và tỷ lệ giá trị thiếu của 15 đặc trưng và nhãn lớp (<code>n = 430</code>)</h4>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">Đặc trưng</th><th style="text-align:right">Hợp lệ</th><th style="text-align:right">Thiếu</th><th style="text-align:right">% Thiếu</th><th style="text-align:right">Trung bình</th><th style="text-align:right">Độ lệch chuẩn</th><th style="text-align:right">Min</th><th style="text-align:right">Trung vị</th><th style="text-align:right">Max</th></tr></thead><tbody><tr><td style="text-align:left"><code>Age</code> (tuổi)</td><td style="text-align:right">428</td><td style="text-align:right">2</td><td style="text-align:right">0.47%</td><td style="text-align:right">11.37</td><td style="text-align:right">3.42</td><td style="text-align:right">0.04</td><td style="text-align:right">11.53</td><td style="text-align:right">17.87</td></tr><tr><td style="text-align:left"><code>Sex</code> (1=Nam, 2=Nữ)</td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">1.46</td><td style="text-align:right">0.50</td><td style="text-align:right">1.00</td><td style="text-align:right">1.00</td><td style="text-align:right">2.00</td></tr><tr><td style="text-align:left"><code>BMI</code></td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">18.98</td><td style="text-align:right">4.30</td><td style="text-align:right">7.83</td><td style="text-align:right">18.14</td><td style="text-align:right">38.16</td></tr><tr><td style="text-align:left"><code>MigratoryPain</code></td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">0.26</td><td style="text-align:right">0.44</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>LowerAbdominalPainRight</code></td><td style="text-align:right">429</td><td style="text-align:right">1</td><td style="text-align:right">0.23%</td><td style="text-align:right">0.97</td><td style="text-align:right">0.17</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>ReboundTenderness</code></td><td style="text-align:right">427</td><td style="text-align:right">3</td><td style="text-align:right">0.70%</td><td style="text-align:right">0.34</td><td style="text-align:right">0.48</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>CoughingPain</code></td><td style="text-align:right">429</td><td style="text-align:right">1</td><td style="text-align:right">0.23%</td><td style="text-align:right">0.27</td><td style="text-align:right">0.44</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>PsoasSign</code></td><td style="text-align:right">393</td><td style="text-align:right">37</td><td style="text-align:right"><strong>8.60%</strong></td><td style="text-align:right">0.31</td><td style="text-align:right">0.46</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>Nausea</code></td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">0.56</td><td style="text-align:right">0.50</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>AppetiteLoss</code></td><td style="text-align:right">429</td><td style="text-align:right">1</td><td style="text-align:right">0.23%</td><td style="text-align:right">0.29</td><td style="text-align:right">0.45</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td></tr><tr><td style="text-align:left"><code>BodyTemp</code> (°C)</td><td style="text-align:right">429</td><td style="text-align:right">1</td><td style="text-align:right">0.23%</td><td style="text-align:right">37.59</td><td style="text-align:right">0.99</td><td style="text-align:right">26.90</td><td style="text-align:right">37.40</td><td style="text-align:right">40.20</td></tr><tr><td style="text-align:left"><code>WBCCount</code> (<span class="math-inline">× 10<sup>3</sup>/μ L</span>)</td><td style="text-align:right">426</td><td style="text-align:right">4</td><td style="text-align:right">0.93%</td><td style="text-align:right">12.43</td><td style="text-align:right">5.28</td><td style="text-align:right">2.60</td><td style="text-align:right">11.85</td><td style="text-align:right">33.60</td></tr><tr><td style="text-align:left"><code>NeutrophilPerc</code> (%)</td><td style="text-align:right">385</td><td style="text-align:right">45</td><td style="text-align:right"><strong>10.47%</strong></td><td style="text-align:right">70.87</td><td style="text-align:right">14.24</td><td style="text-align:right">27.20</td><td style="text-align:right">74.90</td><td style="text-align:right">94.10</td></tr><tr><td style="text-align:left"><code>CRPEntry</code> (mg/L)</td><td style="text-align:right">424</td><td style="text-align:right">6</td><td style="text-align:right">1.40%</td><td style="text-align:right">30.69</td><td style="text-align:right">56.65</td><td style="text-align:right">0.00</td><td style="text-align:right">7.00</td><td style="text-align:right">365.00</td></tr><tr><td style="text-align:left"><code>Peritonitis</code> (0/1/2)</td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">0.42</td><td style="text-align:right">0.56</td><td style="text-align:right">0.00</td><td style="text-align:right">0.00</td><td style="text-align:right">2.00</td></tr><tr><td style="text-align:left"><code>Appendicitis</code> (Nhãn)</td><td style="text-align:right">430</td><td style="text-align:right">0</td><td style="text-align:right">0.00%</td><td style="text-align:right">0.57</td><td style="text-align:right">0.50</td><td style="text-align:right">0.00</td><td style="text-align:right">1.00</td><td style="text-align:right">1.00</td></tr></tbody></table></div>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/class_distribution.png" alt="Phân bố lớp toàn bộ dữ liệu và sau chia Stratified Train/Test" /><figcaption>Hình 3.1: Phân bố nhãn <code>Appendicitis</code> trên toàn tập dữ liệu (n = 430) và sau khi chia phân tầng 2/3 Train – 1/3 Test.</figcaption></figure>
+<h3 id="32-phân-tích-ma-trận-tương-quan-đối-chiếu-bảng-83-hình-86-ertel">3.2. Phân tích ma trận tương quan (đối chiếu Bảng 8.3 &amp; Hình 8.6 Ertel)</h3>
+<p>Ma trận tương quan Pearson 16×16 (tính theo từng cặp quan sát hợp lệ) được minh họa trong Hình 3.2:</p>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/correlation_heatmap.png" alt="Ma trận tương quan Pearson và cường độ tuyệt đối" /><figcaption>Hình 3.2: Ma trận tương quan Pearson (trái: giá trị thực <span class="math-inline">r</span>; phải: cường độ tuyệt đối <span class="math-inline">|r|</span>, tương ứng Hình 8.6 sách Ertel).</figcaption></figure>
+<ul><li><strong>Nhóm triệu chứng tương quan mạnh nhất với <code>Appendicitis</code>:</strong></li></ul>
+<ol><li><code>Peritonitis</code> (co cứng/viêm phúc mạc): <span class="math-inline">r = +0.5294</span></li><li><code>NeutrophilPerc</code> (% bạch cầu trung tính): <span class="math-inline">r = +0.4278</span></li><li><code>WBCCount</code> (số lượng bạch cầu): <span class="math-inline">r = +0.4151</span> — <strong>rất sát mốc <code>Leukocytes</code> (<span class="math-inline">r ≈ 0.44</span>) trong Bảng 8.3 sách Ertel</strong>.</li><li><code>CRPEntry</code> (chỉ số viêm CRP): <span class="math-inline">r = +0.2647</span></li><li><code>BodyTemp</code> (thân nhiệt): <span class="math-inline">r = +0.2001</span>, <code>ReboundTenderness</code>: <span class="math-inline">r = +0.1594</span>, <code>CoughingPain</code>: <span class="math-inline">r = +0.1458</span>, <code>MigratoryPain</code>: <span class="math-inline">r = +0.1408</span>.</li></ol>
+<ul><li><strong>Các cặp đặc trưng tương quan chéo mạnh (đa cộng tuyến):</strong> <code>WBCCount</code> ↔ <code>NeutrophilPerc</code> (<span class="math-inline">r = +0.6244</span>), <code>Age</code> ↔ <code>BMI</code> (<span class="math-inline">r = +0.4580</span>), <code>CRPEntry</code> ↔ <code>Peritonitis</code> (<span class="math-inline">r = +0.4364</span>), <code>WBCCount</code> ↔ <code>Peritonitis</code> (<span class="math-inline">r = +0.4078</span>).</li></ul>
+<h3 id="33-quy-trình-tiền-xử-lý-dữ-liệu-không-rò-rỉ-dữ-liệu">3.3. Quy trình tiền xử lý dữ liệu (Không rò rỉ dữ liệu)</h3>
+<ol><li><strong>Xử lý giá trị thiếu:</strong> Toàn bộ tập có <strong>84/430 ca (19.53%)</strong> thiếu ít nhất 1 giá trị (tập trung ở <code>NeutrophilPerc</code> 10.47% và <code>PsoasSign</code> 8.60%).</li></ol>
+<ul><li>Với <strong>Cây quyết định C4.5/J48:</strong> Giữ nguyên toàn bộ <strong>286 ca Train / 144 ca Test</strong> bằng cơ chế xử lý <code>NaN</code> tự nhiên (và đối chiếu thêm với Median Imputation &amp; Drop <code>NaN</code>).</li><li>Với <strong>Least Squares, kNN và RProp MLP:</strong> Lọc bỏ các dòng chứa <code>NaN</code> giống cấu hình KNIME trong sách (Hình 8.40), thu được <strong>232 ca Train sạch</strong> (<code>138</code> dương tính) và <strong>114 ca Test sạch</strong> (<code>62</code> dương tính).</li></ul>
+<ol start="2"><li><strong>Chuẩn hóa đặc trưng <code>[0, 1]</code>:</strong> Áp dụng <code>MinMaxScaler(0, 1)</code> <strong>chỉ fit trên tập Train</strong> (và nằm bên trong từng fold khi chạy Cross-Validation) rồi mới transform lên tập Validation/Test nhằm loại trừ hoàn toàn nguy cơ <em>data leakage</em>.</li></ol>
+<h3 id="34-quy-trình-huấn-luyện-và-tối-ưu-siêu-tham-số">3.4. Quy trình huấn luyện và tối ưu siêu tham số</h3>
+<h4 id="a-mô-hình-tuyến-tính-least-squares">a) Mô hình tuyến tính Least Squares</h4>
+<p>Giải hệ phương trình chuẩn trên 232 ca Train sạch thu được công thức điểm tuyến tính:</p>
+<div class="math-block"><span class="m-text">AppScore</span> = -0.3317 + 0.3064·<span class="m-text">Peritonitis</span> + 0.2116·<span class="m-text">LowerAbdominalPainRight</span> + 0.1937·<span class="m-text">CoughingPain</span> + 0.0675·<span class="m-text">ReboundTenderness</span> + 0.0458·<span class="m-text">MigratoryPain</span> + 0.0148·<span class="m-text">Age</span> + 0.0075·<span class="m-text">NeutrophilPerc</span> + 0.0031·<span class="m-text">WBCCount</span> + …</div>
+<p>Quét ngưỡng <span class="math-inline">Θ ∈ [0, 1]</span> (Hình 3.3) cho thấy đường cong sai số trên tập Test có dạng chữ U đạt đáy rõ rệt quanh ngưỡng chuẩn <span class="math-inline">Θ ≈ 0.50</span> (tương đồng Hình 9.14 sách Ertel), nơi đường FPR (mổ nhầm) và FNR (bỏ sót bệnh) giao nhau cân bằng.</p>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/least_squares_threshold.png" alt="Đồ thị sai số theo ngưỡng Theta của Least Squares" /><figcaption>Hình 3.3: Sai số phân loại theo ngưỡng quyết định <span class="math-inline">Θ</span> (trái, tương ứng Hình 9.14) và đánh đổi FPR/FNR trên tập Test (phải).</figcaption></figure>
+<h4 id="b-cây-quyết-định-c45-j48-và-cắt-tỉa-chống-quá-khớp">b) Cây quyết định C4.5 / J48 và Cắt tỉa chống quá khớp</h4>
+<p>Cây không cắt tỉa (<code>ccp_alpha = 0</code>) phát triển tới <strong>95 nút</strong> (độ sâu 11), đạt <strong>100.00%</strong> độ chính xác trên Train nhưng tụt xuống chỉ còn <strong>68.06%</strong> trên tập Test (<code>144</code> ca) — minh họa kinh điển cho hiện tượng quá khớp (Hình 3.4). Khi tối ưu <code>ccp_alpha = 0.0276</code> bằng 10-fold CV trên Train:</p>
+<ul><li>Kích thước cây giảm <strong>86%</strong>, chỉ còn <strong>13 nút</strong> (7 lá, độ sâu 5).</li><li>Độ chính xác trên tập Test tăng vọt từ <strong>68.06% → 75.69%</strong> (10-fold CV = <strong>77.32%</strong>).</li><li><strong>So sánh chiến lược xử lý giá trị thiếu:</strong> Giữ nguyên dữ liệu thiếu (<code>Native NaN</code>: <strong>75.69%</strong>, <code>Median Imputation</code>: <strong>75.69%</strong>) đều vượt trội so với việc lọc bỏ dòng thiếu (<code>Drop NaN</code>: <strong>71.05%</strong>), khẳng định nhận định ở Mục 8.4.8 sách Ertel.</li></ul>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/dt_pruning_curve.png" alt="Đường cong quá khớp và cắt tỉa Cây quyết định" /><figcaption>Hình 3.4: Đường cong quá khớp (lỗi Train, 10-fold CV và Test theo số nút cây — tương ứng Hình 8.27 sách Ertel).</figcaption></figure>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/decision_tree_pruned.png" alt="Sơ đồ Cây quyết định C4.5/J48 sau cắt tỉa" /><figcaption>Hình 3.5: Sơ đồ cây quyết định C4.5/J48 rút gọn (13 nút, nút gốc <code>Peritonitis &lt;= 0.50</code>).</figcaption></figure>
+<h4 id="c-thuật-toán-knn-tối-ưu-k-và-tác-động-của-chuẩn-hóa-dữ-liệu">c) Thuật toán kNN: Tối ưu <span class="math-inline">k</span> và tác động của chuẩn hóa dữ liệu</h4>
+<p>Kết quả kiểm chứng chéo song song (10-fold CV và Leave-One-Out CV, Hình 3.6) trên lưới <span class="math-inline">k ∈ {1, 3, …, 51}</span>:</p>
+<ul><li><strong>Đã chuẩn hóa <code>[0, 1]</code>:</strong> Cả 10-fold CV (<strong>24.18%</strong>) và LOO CV (<strong>23.28%</strong>) đều chọn tối ưu <span class="math-inline">k<sup>*</sup> = 41</span>.</li><li><strong>Chưa chuẩn hóa:</strong> Lỗi CV cao hơn ở cả 10-fold (<strong>25.47%</strong>) lẫn LOO (<strong>25.86%</strong>). Trên tập Test, dù Accuracy tương đương (<code>69.30%</code>), phiên bản chưa chuẩn hóa bị giảm mạnh độ đặc hiệu xuống chỉ còn <strong>46.15%</strong> (so với <strong>55.77%</strong> khi chuẩn hóa) và AUC thấp hơn (<strong>0.7139</strong> so với <strong>0.7395</strong>). Nguyên nhân là các biến có thang đo lớn (<code>CRPEntry</code> lên tới 365, <code>NeutrophilPerc</code> lên tới 94) áp đảo hoàn toàn các dấu hiệu lâm sàng nhị phân trong khoảng cách Euclid.</li></ul>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/knn_cv_comparison.png" alt="So sánh lỗi CV của kNN có và không chuẩn hóa" /><figcaption>Hình 3.6: So sánh lỗi 10-fold CV (trái) và Leave-One-Out CV (phải) của kNN giữa dữ liệu đã chuẩn hóa <code>[0, 1]</code> và chưa chuẩn hóa.</figcaption></figure>
+<h4 id="d-mạng-neural-rprop-mlp-tối-ưu-lớp-ẩn-h-và-đường-cong-hội-tụ">d) Mạng Neural RProp MLP: Tối ưu lớp ẩn <span class="math-inline">H</span> và Đường cong hội tụ</h4>
+<p>Với kiến trúc 3 lớp <code>15 → H (Sigmoid) → 1 (Sigmoid)</code> huấn luyện bằng thuật toán <strong>iRProp-</strong> (150 epochs, chuẩn hóa L2 = <span class="math-inline">2× 10<sup>-3</sup></span>):</p>
+<ul><li>10-fold CV trên <span class="math-inline">H ∈ {2, 5, 10, 15, 20, 30}</span> (Hình 3.7) chọn kiến trúc gọn nhất <strong><span class="math-inline">H<sup>*</sup> = 2</span></strong> với lỗi CV <strong>24.18% ± 7.43%</strong>, tránh quá khớp hiệu quả trên tập Train 232 ca.</li><li>Đường cong hội tụ MSE (Hình 3.8) giảm đều, mượt và ổn định sau khoảng 60 epochs — thể hiện đúng ưu điểm hội tụ nhanh, không cần tinh chỉnh learning rate thủ công của RProp (Ertel, Mục 9.5.3 &amp; Hình 8.40).</li></ul>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/rprop_hidden_cv.png" alt="Tối ưu số neuron lớp ẩn H của RProp MLP" /><figcaption>Hình 3.7: Lỗi 10-fold CV theo số neuron lớp ẩn <span class="math-inline">H</span> của mạng RProp MLP.</figcaption></figure>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/rprop_learning_curve.png" alt="Đường cong hội tụ sai số RProp MLP" /><figcaption>Hình 3.8: Đường cong hội tụ MSE (trái) và tỷ lệ lỗi phân loại (phải) của RProp MLP (<span class="math-inline">H = 2</span>) theo epoch.</figcaption></figure>
+<hr />
+<h2 id="chương-4-kết-quả-thực-nghiệm-và-thảo-luận" class="chapter-break">Chương 4: Kết quả thực nghiệm và Thảo luận</h2>
+<h3 id="41-bảng-tổng-hợp-so-sánh-các-mô-hình-trên-tập-kiểm-thử">4.1. Bảng tổng hợp so sánh các mô hình trên tập kiểm thử</h3>
+<p>Để so sánh công bằng (<em>apples-to-apples</em>), cả 4 mô hình được đánh giá trên cùng <strong>114 ca Test sạch</strong> (kèm thêm dòng đánh giá trên toàn bộ <strong>144 ca Test</strong> chứa <code>NaN</code> dành riêng cho Cây quyết định):</p>
+<div class="table-wrap"><table class="data-table compact-table"><thead><tr><th style="text-align:left">Mô hình</th><th style="text-align:right">Số ca Test</th><th style="text-align:right">Accuracy (%)</th><th style="text-align:right">Lỗi (%)</th><th style="text-align:right">Sensitivity (%)</th><th style="text-align:right">Specificity (%)</th><th style="text-align:right">Precision (%)</th><th style="text-align:right">F1 (%)</th><th style="text-align:right">ROC-AUC</th><th style="text-align:right">TP</th><th style="text-align:right">TN</th><th style="text-align:right">FP (Mổ nhầm)</th><th style="text-align:right">FN (Bỏ sót)</th><th style="text-align:right">Train (ms)</th><th style="text-align:right">Predict (ms)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Least Squares</strong></td><td style="text-align:right">114</td><td style="text-align:right"><strong>73.68</strong></td><td style="text-align:right">26.32</td><td style="text-align:right">74.19</td><td style="text-align:right">73.08</td><td style="text-align:right">76.67</td><td style="text-align:right"><strong>75.41</strong></td><td style="text-align:right">0.8061</td><td style="text-align:right">46</td><td style="text-align:right">38</td><td style="text-align:right">14</td><td style="text-align:right">16</td><td style="text-align:right">0.26</td><td style="text-align:right">0.03</td></tr><tr><td style="text-align:left"><strong>Decision Tree (C4.5/J48)</strong></td><td style="text-align:right">114</td><td style="text-align:right"><strong>73.68</strong></td><td style="text-align:right">26.32</td><td style="text-align:right">70.97</td><td style="text-align:right"><strong>76.92</strong></td><td style="text-align:right"><strong>78.57</strong></td><td style="text-align:right">74.58</td><td style="text-align:right">0.6988</td><td style="text-align:right">44</td><td style="text-align:right">40</td><td style="text-align:right"><strong>12</strong></td><td style="text-align:right">18</td><td style="text-align:right">1.88</td><td style="text-align:right">0.28</td></tr><tr><td style="text-align:left"><em>Decision Tree [Full Test]</em></td><td style="text-align:right"><em>144</em></td><td style="text-align:right"><strong><em>75.69</em></strong></td><td style="text-align:right"><em>24.31</em></td><td style="text-align:right"><em>75.61</em></td><td style="text-align:right"><em>75.81</em></td><td style="text-align:right"><em>80.52</em></td><td style="text-align:right"><em>77.99</em></td><td style="text-align:right"><em>0.7140</em></td><td style="text-align:right"><em>62</em></td><td style="text-align:right"><em>47</em></td><td style="text-align:right"><em>15</em></td><td style="text-align:right"><em>20</em></td><td style="text-align:right"><em>1.88</em></td><td style="text-align:right"><em>0.28</em></td></tr><tr><td style="text-align:left"><strong>kNN (<span class="math-inline">k=41</span>, scaled)</strong></td><td style="text-align:right">114</td><td style="text-align:right">69.30</td><td style="text-align:right">30.70</td><td style="text-align:right"><strong>80.65</strong></td><td style="text-align:right">55.77</td><td style="text-align:right">68.49</td><td style="text-align:right">74.07</td><td style="text-align:right">0.7395</td><td style="text-align:right">50</td><td style="text-align:right">29</td><td style="text-align:right">23</td><td style="text-align:right"><strong>12</strong></td><td style="text-align:right">0.68</td><td style="text-align:right">3.98</td></tr><tr><td style="text-align:left"><strong>RProp MLP (<span class="math-inline">H=2</span>)</strong></td><td style="text-align:right">114</td><td style="text-align:right">70.18</td><td style="text-align:right">29.82</td><td style="text-align:right">77.42</td><td style="text-align:right">61.54</td><td style="text-align:right">70.59</td><td style="text-align:right">73.85</td><td style="text-align:right"><strong>0.8065</strong></td><td style="text-align:right">48</td><td style="text-align:right">32</td><td style="text-align:right">20</td><td style="text-align:right">14</td><td style="text-align:right">41.68</td><td style="text-align:right">0.05</td></tr></tbody></table></div>
+<p><strong>Đối chiếu với mốc trong sách Wolfgang Ertel (2017):</strong></p>
+<ul><li>Trên bộ dữ liệu thực tế <code>430</code> ca, Cây quyết định C4.5/J48 sau cắt tỉa đạt <strong>75.69%</strong> trên toàn bộ tập Test (<code>144</code> ca), rất sát mốc <strong>76.49%</strong> trong Hình 8.39 của sách.</li><li>Mạng Neural <strong>RProp MLP</strong> đạt chỉ số xếp hạng xác suất tổng thể <strong>ROC-AUC = 0.8065</strong> cao nhất trong 4 mô hình. Do cỡ mẫu huấn luyện sạch ở bộ Regensburg nhỏ hơn nhiều so với LEXMED (<code>232</code> ca so với <code>6.640</code> ca), mô hình tuyến tính <strong>Least Squares</strong> có phương sai thấp nên đạt độ chính xác tại ngưỡng 0.50 rất cạnh tranh (<code>73.68%</code>, <code>AUC = 0.8061</code>). Điều này hoàn toàn phù hợp với lý thuyết <strong>Bias–Variance Tradeoff</strong>: với tập dữ liệu cỡ nhỏ (~200–300 mẫu), các mô hình độ phức tạp thấp (tuyến tính hoặc mạng neural rất gọn <span class="math-inline">H = 2</span>) tổng quát hóa tốt hơn các mô hình phức tạp.</li></ul>
+<h3 id="42-phân-tích-ma-trận-nhầm-lẫn-dưới-góc-độ-lâm-sàng">4.2. Phân tích Ma trận nhầm lẫn dưới góc độ lâm sàng</h3>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/confusion_matrices.png" alt="Ma trận nhầm lẫn của 4 mô hình" /><figcaption>Hình 4.1: Ma trận nhầm lẫn của 4 mô hình trên cùng tập Test sạch (n = 114 ca).</figcaption></figure>
+<p>Nhìn sâu vào hai loại sai sót y khoa trên <code>114</code> ca Test sạch (<code>62</code> dương tính, <code>52</code> âm tính):</p>
+<ul><li><strong>Tối thiểu hóa Bỏ sót bệnh (FN):</strong> <strong>kNN (<span class="math-inline">k=41</span>)</strong> có ít ca bỏ sót nhất (<strong>12 ca</strong>, Sensitivity = <strong>80.65%</strong>), tiếp theo là <strong>RProp MLP</strong> (<strong>14 ca</strong>, Sensitivity = <strong>77.42%</strong>). Tuy nhiên kNN phải trả giá bằng <strong>23 ca mổ nhầm (FP)</strong>.</li><li><strong>Tối thiểu hóa Mổ nhầm (FP):</strong> <strong>Decision Tree C4.5/J48</strong> hạn chế phẫu thuật không cần thiết tốt nhất (<strong>12 ca FP</strong>, Specificity = <strong>76.92%</strong>, Precision = <strong>78.57%</strong>), nhưng bỏ sót <strong>18 ca</strong>.</li><li><strong>Cân bằng tại ngưỡng 0.50:</strong> <strong>Least Squares</strong> đạt sự cân bằng tốt nhất giữa hai sai sót (<code>FP = 14</code>, <code>FN = 16</code>, F1 = <strong>75.41%</strong>).</li></ul>
+<h3 id="43-so-sánh-đường-cong-roc-và-chỉ-số-auc">4.3. So sánh Đường cong ROC và chỉ số AUC</h3>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/roc_comparison.png" alt="So sánh đường cong ROC của 4 mô hình" /><figcaption>Hình 4.2: Đường cong ROC của 4 mô hình kèm giá trị AUC và điểm hoạt động tại ngưỡng mặc định 0.50 (tương ứng Hình 7.10).</figcaption></figure>
+<ul><li><strong>RProp MLP</strong> (<code>AUC = 0.8065</code>) và <strong>Least Squares</strong> (<code>AUC = 0.8061</code>) cho đường cong ROC bao phủ vùng trên-trái tốt nhất, nghĩa là chúng sinh ra điểm xác suất liên tục giàu thông tin để bác sĩ linh hoạt điều chỉnh ngưỡng quyết định theo mức độ rủi ro lâm sàng.</li><li><strong>Decision Tree C4.5/J48</strong> có <code>AUC = 0.6988</code> thấp hơn do cây rút gọn chỉ có <strong>7 lá</strong> (sinh ra rất ít mức xác suất rời rạc, đường ROC gấp khúc mạnh), dù tại điểm hoạt động mặc định lại có Accuracy cao ngang ngửa Least Squares.</li></ul>
+<h3 id="44-thảo-luận-ưu-nhược-điểm-thực-tế-trong-y-khoa">4.4. Thảo luận ưu – nhược điểm thực tế trong y khoa</h3>
+<div class="table-wrap"><table class="data-table"><thead><tr><th style="text-align:left">Tiêu chí</th><th style="text-align:left">Least Squares</th><th style="text-align:left">Decision Tree (C4.5/J48)</th><th style="text-align:left">kNN (<span class="math-inline">k=41</span>, scaled)</th><th style="text-align:left">RProp MLP (<span class="math-inline">H=2</span>)</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Khả năng diễn giải</strong></td><td style="text-align:left">Cao (công thức cộng trọng số rõ ràng)</td><td style="text-align:left"><strong>Rất cao</strong> (luật <code>if-then-else</code> trực quan cho bác sĩ)</td><td style="text-align:left">Trung bình (giải thích qua các ca tương tự)</td><td style="text-align:left">Thấp (&quot;hộp đen&quot;)</td></tr><tr><td style="text-align:left"><strong>Xử lý giá trị thiếu</strong></td><td style="text-align:left">Phải lọc dòng hoặc điền khuyết</td><td style="text-align:left"><strong>Xử lý trực tiếp (giữ 100% ca bệnh)</strong></td><td style="text-align:left">Phải lọc dòng hoặc điền khuyết</td><td style="text-align:left">Phải lọc dòng hoặc điền khuyết</td></tr><tr><td style="text-align:left"><strong>Khả năng tinh chỉnh ngưỡng (AUC)</strong></td><td style="text-align:left"><strong>Rất tốt (0.8061)</strong></td><td style="text-align:left">Hạn chế (0.6988)</td><td style="text-align:left">Khá (0.7395)</td><td style="text-align:left"><strong>Tốt nhất (0.8065)</strong></td></tr><tr><td style="text-align:left"><strong>Tốc độ dự đoán</strong></td><td style="text-align:left">Cực nhanh (0.03 ms)</td><td style="text-align:left">Rất nhanh (0.28 ms)</td><td style="text-align:left">Chậm nhất (3.98 ms — lazy learning)</td><td style="text-align:left">Cực nhanh (0.05 ms)</td></tr></tbody></table></div>
+<p><strong>Ví dụ luật lâm sàng trích xuất từ Cây quyết định (<code>results/models/decision_tree_rules.txt</code>):</strong></p>
+<ul><li><strong>Luật 1 (nguy cơ rất cao):</strong> Nếu <code>Peritonitis &gt; 0.50</code> (có phản ứng thành bụng cục bộ hoặc toàn thể) → Dự đoán <strong>Viêm ruột thừa</strong> (<code>96/106</code> ca đúng trên tập Train, tương đương <strong>90.6%</strong>).</li><li><strong>Luật 2 (nguy cơ rất thấp):</strong> Nếu <code>Peritonitis &lt;= 0.50</code> VÀ <code>CRPEntry &lt;= 3.50</code> VÀ <code>NeutrophilPerc &lt;= 56.85%</code> → Dự đoán <strong>Âm tính</strong> (<code>52/58</code> ca đúng, tương đương <strong>89.7%</strong>).</li><li><strong>Luật 3 (nhóm dương tính tiềm ẩn không có viêm phúc mạc rõ):</strong> Nếu <code>Peritonitis &lt;= 0.50</code>, <code>CRPEntry</code> trong <code>(3.50, 41.00]</code>, <code>Age &gt; 8.64</code> và <code>WBCCount &gt; 8.15</code> → Dự đoán <strong>Viêm ruột thừa</strong> (<code>35/38</code> ca đúng, tương đương <strong>92.1%</strong>).</li></ul>
+<hr />
+<h2 id="chương-5-kết-luận-và-hướng-phát-triển" class="chapter-break">Chương 5: Kết luận và Hướng phát triển</h2>
+<h3 id="51-kết-luận">5.1. Kết luận</h3>
+<p>Đồ án đã triển khai trọn vẹn và so sánh thực nghiệm 4 thuật toán học máy trên dữ liệu lâm sàng viêm ruột thừa thực tế (<code>430</code> ca, <code>15</code> đặc trưng) bám sát khung lý thuyết LEXMED của Wolfgang Ertel (2017):</p>
+<ol><li><strong>Không có một mô hình &quot;tốt nhất tuyệt đối&quot; cho mọi tiêu chí:</strong></li></ol>
+<ul><li>Nếu mục tiêu là <strong>hệ hỗ trợ chẩn đoán có xác suất tin cậy để điều chỉnh ngưỡng rủi ro</strong>, <strong>RProp MLP</strong> (<code>AUC = 0.8065</code>) và <strong>Least Squares</strong> (<code>AUC = 0.8061</code>, <code>Acc = 73.68%</code>) là lựa chọn hàng đầu.</li><li>Nếu mục tiêu là <strong>công cụ minh bạch để bác sĩ kiểm chứng từng bước và hoạt động ngay cả khi thiếu xét nghiệm</strong>, <strong>Cây quyết định C4.5/J48 sau cắt tỉa</strong> (<code>13</code> nút, <code>Acc = 75.69%</code> trên toàn bộ <code>144</code> ca Test, <code>FP</code> thấp nhất) mang lại giá trị thực tiễn cao nhất.</li><li>Nếu mục tiêu là <strong>sàng lọc ban đầu ít bỏ sót ca bệnh nhất tại ngưỡng mặc định</strong>, <strong>kNN đã chuẩn hóa</strong> đạt độ nhạy cao nhất (<strong>80.65%</strong>).</li></ul>
+<ol start="2"><li><strong>Các bài học kỹ thuật cốt lõi được kiểm chứng bằng thực nghiệm:</strong> Cắt tỉa cây quyết định giảm 86% số nút và tăng +7.63% độ chính xác trên tập Test; chuẩn hóa <code>[0, 1]</code> giúp kNN giảm lỗi CV và tăng gần +10% độ đặc hiệu; và kiểm soát chặt rò rỉ dữ liệu (<em>No Data Leakage</em>) khi chuẩn hóa/tối ưu siêu tham số là bắt buộc để kết quả đánh giá trung thực.</li></ol>
+<h3 id="52-hướng-phát-triển-tích-hợp-ma-trận-chi-phí-cost-matrix">5.2. Hướng phát triển — Tích hợp Ma trận chi phí (Cost Matrix)</h3>
+<p>Trong chẩn đoán viêm ruột thừa, việc dùng ngưỡng mặc định <span class="math-inline">τ = 0.50</span> ngầm coi chi phí mổ nhầm (<span class="math-inline">C<sub>FP</sub></span>) và chi phí bỏ sót bệnh (<span class="math-inline">C<sub>FN</sub></span>) là bằng nhau — điều không phù hợp thực tế y khoa. Theo <strong>Mục 7.3.5 (Bảng 7.3) sách Ertel</strong>, ta đưa vào <strong>Ma trận chi phí</strong>:</p>
+<div class="math-block"><strong>C</strong> = <span class="math-matrix"><span class="m-paren">(</span><table class="m-grid"><tr><td>0</td><td>k</td></tr><tr><td>1</td><td>0</td></tr></table><span class="m-paren">)</span></span>, &emsp; k = <span class="m-frac"><span class="m-num">C<sub>FP</sub></span><span class="m-den">C<sub>FN</sub></span></span></div>
+<p>Khi đó, quyết định tối ưu Bayes tối thiểu hóa chi phí kỳ vọng sẽ dự đoán Viêm ruột thừa khi xác suất hậu nghiệm <span class="math-inline">P(y=1 | <strong>x</strong>) ≥ τ<sup>*</sup> = <span class="m-frac"><span class="m-num">k</span><span class="m-den">1 + k</span></span></span>.</p>
+<figure class="report-fig"><img src="file:///C:/phucIT/AI/results/figures/cost_matrix_analysis.png" alt="Phân tích Ma trận chi phí trên RProp MLP" /><figcaption>Hình 5.1: Chi phí kỳ vọng theo ngưỡng xác suất <span class="math-inline">τ</span> (trái) và sự dịch chuyển số ca Bỏ sót (FN) vs Mổ nhầm (FP) theo tỷ lệ chi phí <span class="math-inline">k</span> (phải) trên mô hình RProp MLP.</figcaption></figure>
+<h4 id="bảng-51-hiệu-quả-tối-ưu-chi-phí-lâm-sàng-bằng-ngưỡng-bayes-trên-rprop-mlp-n-114">Bảng 5.1: Hiệu quả tối ưu chi phí lâm sàng bằng ngưỡng Bayes trên RProp MLP (<code>n = 114</code>)</h4>
+<div class="table-wrap"><table class="data-table compact-table"><thead><tr><th style="text-align:right">Tỷ lệ <span class="math-inline">k = C<sub>FP</sub>/C<sub>FN</sub></span></th><th style="text-align:right">Mức nghiêm trọng <span class="math-inline">C<sub>FN</sub>/C<sub>FP</sub></span></th><th style="text-align:right">Ngưỡng Bayes <span class="math-inline">τ<sup>*</sup></span></th><th style="text-align:right">Chi phí tại <span class="math-inline">τ = 0.50</span></th><th style="text-align:right">Chi phí tại <span class="math-inline">τ<sup>*</sup></span></th><th style="text-align:right">Mức giảm chi phí</th><th style="text-align:right">FP (Mổ nhầm)</th><th style="text-align:right">FN (Bỏ sót)</th><th style="text-align:right">Sensitivity (%)</th><th style="text-align:right">Specificity (%)</th></tr></thead><tbody><tr><td style="text-align:right"><strong>0.2</strong></td><td style="text-align:right">Bỏ sót nặng gấp <strong>5×</strong></td><td style="text-align:right"><strong>0.1667</strong></td><td style="text-align:right">0.1579</td><td style="text-align:right"><strong>0.0912</strong></td><td style="text-align:right"><strong>-42.22%</strong></td><td style="text-align:right">52</td><td style="text-align:right"><strong>0</strong></td><td style="text-align:right"><strong>100.00%</strong></td><td style="text-align:right">0.00%</td></tr><tr><td style="text-align:right"><strong>0.5</strong></td><td style="text-align:right">Bỏ sót nặng gấp <strong>2×</strong></td><td style="text-align:right"><strong>0.3333</strong></td><td style="text-align:right">0.2105</td><td style="text-align:right"><strong>0.1974</strong></td><td style="text-align:right"><strong>-6.25%</strong></td><td style="text-align:right">43</td><td style="text-align:right"><strong>1</strong></td><td style="text-align:right"><strong>98.39%</strong></td><td style="text-align:right">17.31%</td></tr><tr><td style="text-align:right">1.0</td><td style="text-align:right">Ngang nhau (1×)</td><td style="text-align:right">0.5000</td><td style="text-align:right">0.2982</td><td style="text-align:right">0.2982</td><td style="text-align:right">0.00%</td><td style="text-align:right">20</td><td style="text-align:right">14</td><td style="text-align:right">77.42%</td><td style="text-align:right">61.54%</td></tr><tr><td style="text-align:right">2.0</td><td style="text-align:right">Mổ nhầm nặng gấp 2×</td><td style="text-align:right">0.6667</td><td style="text-align:right">0.4737</td><td style="text-align:right">0.3158</td><td style="text-align:right">-33.33%</td><td style="text-align:right">3</td><td style="text-align:right">30</td><td style="text-align:right">51.61%</td><td style="text-align:right">94.23%</td></tr><tr><td style="text-align:right">5.0</td><td style="text-align:right">Mổ nhầm nặng gấp 5×</td><td style="text-align:right">0.8333</td><td style="text-align:right">1.0000</td><td style="text-align:right">0.4912</td><td style="text-align:right">-50.88%</td><td style="text-align:right">0</td><td style="text-align:right">56</td><td style="text-align:right">9.68%</td><td style="text-align:right">100.00%</td></tr></tbody></table></div>
+<p>Kết quả cho thấy khi tích hợp Ma trận chi phí với giả định bỏ sót bệnh nguy hiểm gấp <strong>2–5 lần</strong> mổ nhầm (<span class="math-inline">k = 0.5</span> hoặc <span class="math-inline">0.2</span>), ngưỡng Bayes tự động hạ xuống <span class="math-inline">τ<sup>*</sup> ∈ [0.17, 0.33]</span>, giúp giảm số ca bỏ sót bệnh từ <strong>14 ca xuống còn 0–1 ca</strong> (độ nhạy đạt <strong>98.39% – 100%</strong>) và cắt giảm tới <strong>42.22%</strong> tổng chi phí rủi ro kỳ vọng. Trong hướng phát triển tiếp theo, mô hình có thể mở rộng sang <strong>hệ 3 quyết định</strong> giống LEXMED (Mổ ngay / Theo dõi ngoại trú / Cho về nhà) kết hợp thêm đặc trưng siêu âm ổ bụng để giảm đồng thời cả <span class="math-inline">FP</span> và <span class="math-inline">FN</span>.</p>
+<hr />
+<h2 id="tài-liệu-tham-khảo">Tài liệu tham khảo</h2>
+<ol><li>Ertel, W. (2017). <em>Introduction to Artificial Intelligence</em> (2nd ed.). Springer International Publishing.</li><li>Schramm, M., &amp; Ertel, W. (2000). Reasoning with Probabilities and Maximum Entropy: The System PIT and its Application in LEXMED. <em>Proceedings of the 23rd Annual German Conference on AI</em>.</li><li>Riedmiller, M., &amp; Braun, H. (1993). A direct adaptive method for faster backpropagation learning: The RPROP algorithm. <em>IEEE International Conference on Neural Networks (ICNN)</em>, 586–591.</li><li>Igel, C., &amp; Hüsken, M. (2000). Improving the Rprop Learning Algorithm. <em>Proceedings of the Second International ICSC Symposium on Neural Computation (NC 2000)</em>, 115–121.</li><li>Quinlan, J. R. (1993). <em>C4.5: Programs for Machine Learning</em>. Morgan Kaufmann Publishers.</li><li>Marcinkevičs, R., Reis Wolfertstetter, P., Klimiene, U., Ozkan, E., Chin-Cheong, K., Paschke, A., Zerres, J., Denzinger, M., Niederberger, D., Wellmann, S., Knorr, C., &amp; Vogt, J. E. (2023). <em>Regensburg Pediatric Appendicitis Dataset</em> (UCI Machine Learning Repository / Children&#x27;s Hospital St. Hedwig, Germany).</li></ol>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Model,Test_N,Accuracy_Pct,Error_Pct,Sensitivity_Pct,Specificity_Pct,Precision_Pct,F1_Pct,ROC_AUC,TP,TN,FP_FalseSurgery,FN_Missed,Train_ms,Predict_ms
+Least Squares,114,73.68,26.32,74.19,73.08,76.67,75.41,0.8061,46,38,14,16,0.42,0.05
+Decision Tree (C4.5/J48),114,73.68,26.32,70.97,76.92,78.57,74.58,0.6988,44,40,12,18,1.95,0.32
+Decision Tree (C4.5/J48) [Full Test],144,75.69,24.31,75.61,75.81,80.52,77.99,0.7140,62,47,15,20,1.95,0.32
+"kNN (k=41, scaled)",114,69.30,30.70,80.65,55.77,68.49,74.07,0.7395,50,29,23,12,0.84,4.55
+RProp MLP (H=2),114,70.18,29.82,77.42,61.54,70.59,73.85,0.8065,48,32,20,14,41.78,0.14
